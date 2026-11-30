@@ -139,6 +139,12 @@ def test_doctor_checks_the_marker_the_adapter_expects(workdir, site):
     assert cli.main(["--config", str(config_file), "doctor"]) == 0
 
 
+def test_doctor_warns_before_running_when_the_site_does_not_report_its_debug_mode(workdir, site, capsys):
+    config_file = write_ini(workdir, site, extra_target="debug = off")
+    assert cli.main(["--config", str(config_file), "doctor"]) == 1
+    assert "ponerla en «any»" in capsys.readouterr().out
+
+
 def test_an_adapter_that_was_asked_for_and_is_missing_is_a_config_error(workdir):
     with pytest.raises(ConfigError):
         load_application(workdir / "no_existe", required=True)

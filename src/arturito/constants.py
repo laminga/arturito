@@ -55,6 +55,9 @@ INSTRUCTIONS_FILE = "Instrucciones_IA.md"
 
 # Metadatos opcionales que el sitio puede emitir en <head>: modo debug y ambiente de la instancia.
 META_DEBUG = "arturito:debug"
+DEBUG_UNKNOWN_REMEDY = (
+    "Si el sitio no emite ese metadato, quitar la línea «debug» de [target] en arturito.ini o ponerla en «any»."
+)
 META_ENVIRONMENT = "arturito:ambiente"
 DEBUG_ON = "on"
 DEBUG_OFF = "off"

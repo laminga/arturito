@@ -284,6 +284,12 @@ def command_doctor(arguments):
             print("ERROR: la página no contiene «%s». %s" % (marker, application.instrumentation_missing_causes))
             return 1
         print("Instrumentación: activa")
+    if config.require_debug != constants.DEBUG_ANY and constants.META_DEBUG not in html:
+        print(
+            "ERROR: la corrida exige debug %s y la página no informa su modo (metadato %s). %s"
+            % (config.require_debug, constants.META_DEBUG, constants.DEBUG_UNKNOWN_REMEDY)
+        )
+        return 1
     return 0
 
 

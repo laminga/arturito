@@ -167,7 +167,8 @@ class RunContext:
         if self.config.require_debug != constants.DEBUG_ANY and self.environment is None:
             raise GuardError(
                 "No se pudo verificar el modo debug del sitio (falta el metadato %s en las páginas): "
-                "la corrida exige debug %s." % (constants.META_DEBUG, self.config.require_debug)
+                "la corrida exige debug %s. %s"
+                % (constants.META_DEBUG, self.config.require_debug, constants.DEBUG_UNKNOWN_REMEDY)
             )
 
     def _describe_state(self):

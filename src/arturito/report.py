@@ -168,7 +168,7 @@ def build_report_markdown(info, recorder, events, failure):
     lines.append("- **Objetivo:** " + info["goal"])
     lines.append("- **Fecha de la corrida:** " + info["started"])
     lines.append("- **Datasets:** " + (", ".join(info["datasets"]) or "—"))
-    lines.append("- **Cuentas (alias):** " + ", ".join(info["accounts"]))
+    lines.append("- **Cuentas (alias):** " + (", ".join(info["accounts"]) or "—"))
     lines.append("- **Fecha simulada:** " + (info["simulated_now"] or "no aplica"))
     lines.append("- **Clave natural:** " + (info["natural_key"] or "—"))
     lines.append("- **Entorno del sitio:** " + _environment_text(info.get("environment")))
