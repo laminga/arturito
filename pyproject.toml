@@ -13,6 +13,7 @@ dependencies = ["playwright>=1.49", "psutil>=5.9", "pyyaml>=6"]
 arturito = "arturito.cli:main"
 
 [tool.setuptools.packages.find]
+where = ["src"]
 include = ["arturito*"]
 
 [tool.setuptools.package-data]
