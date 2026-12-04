@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "arturito"
+version = "0.4.0"
+description = "Harness de integración visual-cualitativo: núcleo independiente de la aplicación"
+requires-python = ">=3.10"
+dependencies = ["playwright>=1.49", "psutil>=5.9", "pyyaml>=6"]
+
+[project.scripts]
+arturito = "arturito.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["arturito*"]
+
+[tool.setuptools.package-data]
+arturito = ["resources/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
