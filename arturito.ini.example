@@ -1,0 +1,64 @@
+; Copiar como arturito.ini (fuera del control de versiones). Los comentarios van en líneas propias.
+
+[target]
+base_url = http://localhost:8000
+allowed_hosts = localhost,127.0.0.1
+; Carpeta storage del sitio (Settings::storagePath). Con ella Arturito lee, al terminar la corrida, los errores que el sitio
+; registró en log/errors/<AAAA-MM> mientras corría: con el modo debug apagado, es el único detalle técnico de una falla.
+; Es relativa a esta carpeta. Vacía, la corrida no los lee.
+storage_path = ../storage
+; Prefijo OBLIGATORIO del nombre de toda entidad que Arturito crea.
+entity_prefix = [Arturito]
+; Prefijo de la dirección pública de lo que Arturito crea. El sitio solo admite minúsculas, dígitos y punto:
+; guiones y guiones bajos los elimina el propio formulario, así que no se usan.
+address_prefix = arturito
+; Solo si la instancia está en modo 'test' y pide clave de entorno (Settings::environment = test).
+environment_key =
+; any: la corrida no exige un modo. off: se detiene si el sitio está en debug (se apaga en config/settings.php). on: exige debug.
+debug = any
+
+[browser]
+; Por omisión el navegador se ve. Con headless = true (o --headless) corre sin ventana.
+headless = false
+slow_mo_ms = 0
+; Dispositivo con que se navega y se captura: desktop (computadora) o mobile (celular, táctil). Se cambia por corrida con --device.
+device = desktop
+; Tamaño de pantalla de cada dispositivo, en píxeles CSS. El de celular es el de un teléfono actual de gama media.
+viewport = 1366x900
+mobile_viewport = 390x844
+locale = es-AR
+timezone = America/Argentina/Buenos_Aires
+; Indicador en pantalla con el escenario, el paso y la cuenta regresiva de inactividad.
+hud = true
+; Segundos sin ningún avance antes de mostrar la cuenta regresiva, y duración de la cuenta regresiva.
+; Al agotarse se cierra el navegador y la corrida termina como fallida. 0 desactiva la vigilancia.
+watchdog_idle_seconds = 90
+watchdog_countdown_seconds = 30
+; allow: el navegador accede a sitios externos (fuentes, mapas, CDN). block: los corta y los informa.
+external_requests = allow
+
+[run]
+; true: el escenario borra lo que creó al terminar bien. Se cambia por corrida con --keep-data o --cleanup-after.
+cleanup = true
+
+[accounts]
+; alias = correo : contraseña. Deben ser cuentas MARCADAS COMO DE PRUEBA en la administración del sitio
+; (Administración > Cuentas > «Marcar como cuenta de prueba»); 'arturito prepare --src <fuentes>' las crea y las marca.
+; Arturito se niega a operar con una cuenta que el servidor no declare de prueba.
+autor        = arturito.autor@example.org : [CLAVE]
+admin_evento = arturito.admin_evento@example.org : [CLAVE]
+revisor      = arturito.revisor@example.org : [CLAVE]
+visitante    = arturito.visitante@example.org : [CLAVE]
+
+[datasets]
+default_event = jornada_chica
+default_profile = perfil_simple
+
+[specs]
+; Carpeta con las pautas funcionales (spec_refs).
+dir = ../src/pautas
+
+[sigeva]
+; Solo para el dataset perfil_sigeva. Son credenciales de una cuenta real.
+user =
+password =
