@@ -4,6 +4,7 @@ import argparse
 import ast
 import configparser
 import runpy
+import ssl
 import subprocess
 import sys
 import time
@@ -248,8 +249,12 @@ def command_pack(arguments):
 
 
 def _fetch_page(url):
+    # Sin verificar el certificado: el destino puede usar uno autofirmado.
+    tls = ssl.create_default_context()
+    tls.check_hostname = False
+    tls.verify_mode = ssl.CERT_NONE
     try:
-        with urllib.request.urlopen(url, timeout=DOCTOR_TIMEOUT_SECONDS) as response:
+        with urllib.request.urlopen(url, timeout=DOCTOR_TIMEOUT_SECONDS, context=tls) as response:
             return response.status, response.read().decode("utf-8", errors="replace")
     except urllib.error.URLError as error:
         raise ArturitoError("No se pudo abrir %s (%s). Verificar que el sitio esté en marcha." % (url, error.reason)) from error
