@@ -13,12 +13,12 @@ from .checks import describe_image_response
 from .snapshots import freeze_animations_css
 
 RESOURCES = Path(__file__).parent / "resources"
-FREEZE_SCRIPT = """
+STYLE_SCRIPT = """
 (() => {
 	const css = %s;
 	const install = () => {
 		const style = document.createElement('style');
-		style.setAttribute('data-arturito-freeze', 'true');
+		style.setAttribute('data-arturito-style', 'true');
 		style.textContent = css;
 		document.head.appendChild(style);
 	};
@@ -29,6 +29,8 @@ FREEZE_SCRIPT = """
 	}
 })();
 """
+# El desplegable nativo de un <select> es una ventana del sistema operativo y no sale en la filmación. Requiere Chromium 135.
+FILMABLE_SELECT_CSS = "select, select::picker(select) { appearance: base-select; }"
 HUD_CONFIG_PREFIX = "window.__arturitoHudConfig = %s;\n"
 HUD_BEAT = "([alias, step]) => window.%s && window.%s.beat(alias, step)" % (constants.HUD_GLOBAL, constants.HUD_GLOBAL)
 ABORTED_MARKER = "ERR_ABORTED"
@@ -269,7 +271,9 @@ class BrowserManager:
         context.set_default_navigation_timeout(self._config.navigation_timeout_ms)
         context.set_default_timeout(self._config.idle_timeout_ms)
         context.route("**/*", self.external.handle)
-        context.add_init_script(FREEZE_SCRIPT % json.dumps(freeze_animations_css()))
+        context.add_init_script(STYLE_SCRIPT % json.dumps(freeze_animations_css()))
+        if self._config.filming:
+            context.add_init_script(STYLE_SCRIPT % json.dumps(FILMABLE_SELECT_CSS))
         if self._config.show_hud:
             context.add_init_script(self._hud_script())
         self._config.application.prepare_context(context, self._config)
