@@ -74,6 +74,7 @@ class ArturitoConfig:
     watchdog_idle_seconds: int = constants.DEFAULT_WATCHDOG_IDLE_SECONDS
     watchdog_countdown_seconds: int = constants.DEFAULT_WATCHDOG_COUNTDOWN_SECONDS
     show_hud: bool = True
+    filming: bool = False
     external_requests: str = "allow"
     require_debug: str = constants.DEBUG_ANY
     cleanup_after: bool = True
@@ -105,6 +106,7 @@ class ArturitoConfig:
             viewport=(screen.width, screen.height),
             desktop_scale_factor=screen.scale,
             show_hud=False,
+            filming=True,
         )
 
     def address_for(self, natural_key):
