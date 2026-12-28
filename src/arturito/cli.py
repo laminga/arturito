@@ -4,6 +4,7 @@ import argparse
 import ast
 import configparser
 import runpy
+import ssl
 import subprocess
 import sys
 import time
@@ -247,9 +248,18 @@ def command_pack(arguments):
     return 0
 
 
-def _fetch_page(url):
+def _tls_context(verifies_certificate):
+    context = ssl.create_default_context()
+    if verifies_certificate == False:
+        context.check_hostname = False
+        context.verify_mode = ssl.CERT_NONE
+    return context
+
+
+def _fetch_page(url, verifies_certificate):
+    tls_context = _tls_context(verifies_certificate)
     try:
-        with urllib.request.urlopen(url, timeout=DOCTOR_TIMEOUT_SECONDS) as response:
+        with urllib.request.urlopen(url, timeout=DOCTOR_TIMEOUT_SECONDS, context=tls_context) as response:
             return response.status, response.read().decode("utf-8", errors="replace")
     except urllib.error.URLError as error:
         raise ArturitoError("No se pudo abrir %s (%s). Verificar que el sitio esté en marcha." % (url, error.reason)) from error
@@ -276,7 +286,7 @@ def command_doctor(arguments):
         resolver.build_context([application.doctor_spec_reference])
         print("Especificación funcional: legible en %s" % config.specs_dir)
     url = config.base_url + application.doctor_path
-    status, html = _fetch_page(url)
+    status, html = _fetch_page(url, config.verifies_certificate)
     print("Sitio: %s responde %d" % (url, status))
     marker = application.doctor_expected_marker
     if marker is not None:

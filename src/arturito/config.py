@@ -88,6 +88,14 @@ class ArturitoConfig:
         return urlparse(self.base_url).hostname
 
     @property
+    def verifies_certificate(self):
+        if self.host in constants.UNVERIFIED_CERTIFICATE_HOSTS:
+            return False
+        if self.host.startswith(constants.UNVERIFIED_CERTIFICATE_HOST_PREFIX):
+            return False
+        return True
+
+    @property
     def is_mobile(self):
         return self.device == constants.DEVICE_MOBILE
 

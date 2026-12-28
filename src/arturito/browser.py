@@ -266,6 +266,7 @@ class BrowserManager:
             locale=self._config.locale,
             timezone_id=self._config.timezone,
             accept_downloads=True,
+            ignore_https_errors=self._config.verifies_certificate == False,
             **self._device_options()
         )
         context.set_default_navigation_timeout(self._config.navigation_timeout_ms)

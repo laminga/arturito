@@ -16,6 +16,10 @@ RESERVED_EMAIL_DOMAINS = ("example.org", "example.com", "example.net", "invalid"
 DEFAULT_ENTITY_PREFIX = "[Arturito]"
 DEFAULT_ADDRESS_PREFIX = "arturito"
 
+# Destinos de desarrollo: su certificado no lo firma una autoridad reconocida.
+UNVERIFIED_CERTIFICATE_HOSTS = ("localhost", "127.0.0.1")
+UNVERIFIED_CERTIFICATE_HOST_PREFIX = "desa."
+
 # Dispositivo con que se navega y se captura. El celular emula un teléfono de resolución habitual (390x844 px CSS, la más
 # difundida entre los modelos actuales): pantalla táctil, escala 2 para que las capturas no pesen de más y navegador de Android.
 DEVICE_DESKTOP = "desktop"
