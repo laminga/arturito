@@ -32,6 +32,8 @@ otra carpeta con `[app] adapter = ruta`, relativa a la de `arturito.ini`.
 La sesión espera el reposo de la página consultando `window.__arturito.isIdle()`. Si el sitio no lo expone, espera a
 que no haya pedidos de red y deja un aviso en el informe.
 
+Si el host de `base_url` es `localhost`, `127.0.0.1` o empieza con `desa.`, no se valida el certificado SSL.
+
 ## Escenarios que filman
 
 `Scenario(..., screen=Screen(ancho, alto, densidad))` fija la pantalla de la corrida y oculta el indicador de
